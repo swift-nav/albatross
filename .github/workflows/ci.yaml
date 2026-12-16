@@ -80,6 +80,15 @@ jobs:
           # Memory sanitizer is not run because it requires building a
           # custom instrumented libc.
     steps:
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_READ_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_READ_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: swiftnav-bazel-registry
+          permission-contents: read
+
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -91,8 +100,8 @@ jobs:
       - uses: extractions/netrc@c3879108aae6b4ed5c4eb60854ae04f06d2f2f68 # v3.0.0
         with:
           machine: raw.githubusercontent.com
-          username: ${{ secrets.GH_NAME }}
-          password: ${{ secrets.GH_TOKEN }}
+          username: x-access-token
+          password: ${{ steps.app-token.outputs.token }}
 
       - name: Mount bazel cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -106,6 +115,15 @@ jobs:
   format-and-lint:
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_READ_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_READ_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: swiftnav-bazel-registry
+          permission-contents: read
+
 
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -122,8 +140,8 @@ jobs:
       - uses: extractions/netrc@c3879108aae6b4ed5c4eb60854ae04f06d2f2f68 # v3.0.0
         with:
           machine: raw.githubusercontent.com
-          username: ${{ secrets.GH_NAME }}
-          password: ${{ secrets.GH_TOKEN }}
+          username: x-access-token
+          password: ${{ steps.app-token.outputs.token }}
 
       - name: Format
         run: bazel run //tools/format:format.check 
@@ -137,6 +155,15 @@ jobs:
   bazel:
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          client-id: ${{ vars.SWIFTNAV_CI_READ_APP_ID }}
+          private-key: ${{ secrets.SWIFTNAV_CI_READ_APP_PRIVATE_KEY }}
+          owner: swift-nav
+          repositories: swiftnav-bazel-registry
+          permission-contents: read
+
 
       - name: Checkout source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -149,8 +176,8 @@ jobs:
       - uses: extractions/netrc@c3879108aae6b4ed5c4eb60854ae04f06d2f2f68 # v3.0.0
         with:
           machine: raw.githubusercontent.com
-          username: ${{ secrets.GH_NAME }}
-          password: ${{ secrets.GH_TOKEN }}
+          username: x-access-token
+          password: ${{ steps.app-token.outputs.token }}
 
       - name: Mount bazel cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
